@@ -1,0 +1,131 @@
+:root{
+  /* Paleta base (ajustar si el dorado requiere mejor contraste) */
+  --color-bg:#0B0B0B; /* negro profundo */
+  --color-text:#F5F5F5; /* texto claro */
+  --color-muted:#C9C9C9; /* gris claro */
+  --color-accent:#C9A227; /* dorado acento */
+  --color-surface:#151515; /* paneles */
+  --max-w:1120px;
+}
+
+/* Reset suave + tipografías */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  line-height:1.6;
+  color:var(--color-text);
+  background:var(--color-bg);
+}
+h1,h2,h3{font-family:Poppins,Inter,system-ui,Arial,sans-serif;line-height:1.2;margin:0 0 .5rem}
+p{margin:.5rem 0 1rem}
+a{color:var(--color-text);text-decoration:none}
+a:hover{opacity:.9}
+img{display:block;max-width:100%;height:auto;border-radius:12px}
+
+/* Utilidades */
+.container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 1rem}
+.section{padding:64px 0}
+.section-title{font-size:clamp(1.5rem,2.5vw,2.25rem);margin-bottom:1.25rem}
+.lead{color:var(--color-muted);max-width:70ch}
+/* Asegura que al navegar por anclas no se tape el título por el header sticky */
+section{scroll-margin-top:72px}
+
+/* Scroll lock cuando menú móvil está abierto */
+.no-scroll{overflow:hidden}
+
+/* Skip link accesible */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;background:#fff;color:#000;padding:.5rem 1rem;border-radius:8px;z-index:1000}
+
+/* Header & navegación */
+.site-header{position:sticky;top:0;background:rgba(11,11,11,.8);backdrop-filter:blur(10px);z-index:999;border-bottom:1px solid #1f1f1f}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.brand{display:flex;align-items:center;gap:.5rem}
+.brand-name{font-weight:600}
+.nav-toggle{display:inline-flex;flex-direction:column;gap:4px;background:transparent;border:1px solid #2a2a2a;border-radius:8px;padding:8px;cursor:pointer}
+.nav-toggle-bar{width:20px;height:2px;background:#fff}
+.site-nav{display:none}
+.site-nav.open{display:block}
+.site-nav ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0}
+.site-nav a{padding:.5rem .75rem;border-radius:8px}
+.site-nav a:focus{outline:2px solid var(--color-accent);outline-offset:2px}
+@media (min-width:768px){
+  .nav-toggle{display:none}
+  .site-nav{display:block}
+  .site-nav ul{flex-direction:row;gap:.25rem}
+  .site-nav a:hover{background:#1b1b1b}
+}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,rgba(201,162,39,.08),transparent 40%),radial-gradient(800px 300px at 100% 0%,rgba(201,162,39,.1),transparent 60%)}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:1.5rem;align-items:center}
+.hero-title{font-size:clamp(1.75rem,4vw,2.75rem)}
+.hero-sub{color:var(--color-muted)}
+.cta-group{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.hero-media{border-radius:12px;overflow:hidden}
+.hero-media img{width:100%;height:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+@media (min-width:900px){
+  .hero-inner{grid-template-columns:1.1fr .9fr}
+}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1rem;border-radius:12px;font-weight:600;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--color-accent);color:#111}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-outline{background:transparent;border-color:#2a2a2a}
+.btn-outline:hover{background:#1b1b1b}
+.btn-link{background:transparent;color:var(--color-accent);padding:0;border:none}
+.btn-link:hover{text-decoration:underline}
+
+/* About */
+.about{background:linear-gradient(180deg,transparent,rgba(201,162,39,.05))}
+
+/* Servicios */
+.services-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.card-service{background:var(--color-surface);border:1px solid #1f1f1f;padding:1rem;border-radius:16px}
+.card-service h3{margin-bottom:.25rem}
+.card-service p{color:var(--color-muted)}
+@media (min-width:700px){
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Galería */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media (min-width:768px){
+  .gallery-grid{grid-template-columns:repeat(4,1fr)}
+}
+.gallery-item img{aspect-ratio:3/4;object-fit:cover}
+
+/* Testimonios */
+.testimonials-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.testimonial{background:var(--color-surface);border:1px solid #1f1f1f;padding:1rem;border-radius:16px}
+.testimonial p{margin:0 0 .5rem}
+.testimonial footer{color:var(--color-muted)}
+
+/* Contacto */
+.contact-inner{display:grid;grid-template-columns:1fr;gap:1rem}
+.contact-data{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.25rem}
+.form{background:var(--color-surface);border:1px solid #1f1f1f;padding:1rem;border-radius:16px}
+.form-row{display:grid;gap:.25rem;margin-bottom:.75rem}
+input,select,textarea{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:12px;padding:.65rem;color:var(--color-text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--color-accent);outline-offset:2px}
+.form-help{color:var(--color-muted);font-size:.9rem;margin-top:.25rem}
+@media (min-width:900px){
+  .contact-inner{grid-template-columns:1.1fr .9fr;align-items:start}
+}
+
+/* Footer */
+.site-footer{border-top:1px solid #1f1f1f;background:#0e0e0e}
+.footer-inner{display:flex;flex-direction:column;gap:.25rem;justify-content:center;align-items:center;padding:1rem 0}
+.nap,.credits{color:#bdbdbd;font-size:.95rem;margin:0}
+
+/* FAB WhatsApp */
+.whatsapp-fab{position:fixed;right:16px;bottom:16px;background:#25D366;border-radius:100vmax;padding:.75rem;border:2px solid #1f1f1f;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:1000;color:#fff}
+.whatsapp-fab:focus{outline:2px solid var(--color-accent);outline-offset:2px}
+
+/* Accesibilidad: alto contraste en focus visibles */
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+
+/* Suavizar anclas */
+html{scroll-behavior:smooth}
